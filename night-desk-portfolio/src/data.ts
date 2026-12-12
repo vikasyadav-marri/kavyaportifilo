@@ -1,52 +1,112 @@
-﻿/** Portfolio content, based only on the newly supplied resume. */
+/** Portfolio content transcribed from the supplied resume and verified public links. */
 export const profile = {
-  name: "Allu Himabindu", first: "Himabindu", role: "BCA Student",
-  stack: ["HTML", "Python", "Cybersecurity", "Machine Learning", "Generative AI"],
-  location: "Vizianagaram, Andhra Pradesh", timezone: "Asia/Kolkata", timezoneLabel: "IST",
-  intro: "Motivated BCA student interested in communication, problem-solving and interpersonal skills. Eager to learn, adapt to a professional environment and contribute positively.",
-  links: { linkedin: "https://www.linkedin.com/in/allu-himabindu-09a252395", github: "", email: "himabindullu27@gmail.com", resume: "/resume.pdf" },
+  name: "Kavya Pogaku",
+  first: "Kavya",
+  role: "B.Tech Computer Science & Engineering Student",
+  phone: "+91 9177835535",
+  stack: ["Python", "SQL", "HTML", "CSS", "JavaScript"],
+  location: "Hyderabad, Telangana, India",
+  timezone: "Asia/Kolkata",
+  timezoneLabel: "IST",
+  intro: "Computer Science student with foundations in programming, data structures, algorithms, software development, and basic AI/ML. Enthusiastic about applying technical skills to real-world problems and learning new technologies.",
+  links: {
+    linkedin: "https://www.linkedin.com/in/kavya-pogaku-067070456",
+    github: "https://github.com/kavyapogaku999-beep",
+    email: "pogakukavya6@gmail.com",
+    resume: "/Kavya-Resume.pdf",
+  },
 };
-export const site = { url: "https://your-site.example.com", title: "Allu Himabindu · BCA Student", description: "Portfolio of Allu Himabindu, BCA student in Vizianagaram, Andhra Pradesh." };
-export const signature = { text: "Himabindu" };
+
+export const site = {
+  url: "",
+  title: "Kavya Pogaku · Computer Science Student",
+  description: "Portfolio of Kavya Pogaku, Computer Science student at JNTUH University College of Engineering, Manthani.",
+};
+export const signature = { text: "Kavya" };
 export const copy = {
- status:"BCA Student", headline:"Curious about technology. Ready to keep learning.",
- work:{heading:"Projects and learning",intro:"Academic projects and training from my BCA journey."},
- projects:{heading:"Learning by doing.",moreTitle:"Areas of interest"}, roadmapHeading:"My learning journey.",skillsHeading:"Courses and strengths.",
- contactIntro:"Explore my resume, connect on LinkedIn, or reach me by email.",deskNote:"BCA student · Open to learning opportunities",deskNoteSmall:"Vizianagaram · Andhra Pradesh",photoCaption:"Vizianagaram, India",year:"2026"
+  status: "B.Tech CSE Student",
+  headline: "Building thoughtful solutions for students.",
+  work: { heading: "Selected projects", intro: "Web and AI projects from coursework and collaboration." },
+  projects: { heading: "Projects", moreTitle: "More on GitHub" },
+  roadmapHeading: "Education journey.",
+  skillsHeading: "Technical skills.",
+  contactIntro: "Let’s connect about technology, AI, and student-focused projects.",
+  deskNote: "Kavya Pogaku · B.Tech CSE",
+  deskNoteSmall: "Hyderabad · Telangana",
+  photoCaption: "Kavya Pogaku",
+  year: "2026",
 };
 export const about = {
- paragraphs:["I am pursuing a Bachelor of Computer Applications at Aditya Degree College, Vizianagaram. My interests include communication, problem-solving and learning new technologies.","I have explored online OP appointment booking and social media security through academic projects, and completed short-term MERN stack training. I am currently pursuing Generative AI training."],
- values:["Quick to learn new concepts and technologies.","Able to work independently and in a team.","Good time management and task completion.","Open to feedback and continuous improvement."], award:""
+  paragraphs: [
+    "Computer Science student with strong foundations in programming, data structures, algorithms, and software development. Skilled in Python, SQL, and basic AI/ML concepts through coursework and certifications. Enthusiastic about applying technical skills to real-world problems and learning new technologies in software and AI development.",
+    "Pursuing a Bachelor of Technology in Computer Science and Engineering at JNTUH University College of Engineering, Manthani. Expected graduation: May 2028.",
+  ],
+  values: ["Problem-solving", "Teamwork", "Learning new technologies"],
+  award: "",
 };
-export const screenCode={shipped:[{key:"focus",value:"Always learning"},{key:"study",value:"BCA · 2024–"},{key:"interest",value:"Generative AI"}]};
-export const metrics: {value:string;label:string}[]=[];
-export type CaseStudy={id:string;tag:string;title:string;summary:string;problem:string;approach:string[];result:{value:string;label:string}[];stack:string[];diagram:{label:string;kind:"in"|"aws"|"ai"|"db"|"out"}[]};
-export const caseStudies:CaseStudy[]=[
- {id:"op-booking",tag:"Academic project",title:"Medical OP booking process",summary:"Explored the steps involved in booking an outpatient appointment online.",problem:"Understanding the information and steps patients need to book an OP appointment.",approach:["Mapped patient details and department selection","Reviewed appointment scheduling and booking confirmation"],result:[],stack:["Healthcare workflows"],diagram:[{label:"Patient details",kind:"in"},{label:"Department",kind:"aws"},{label:"Schedule",kind:"db"},{label:"Confirmation",kind:"out"}]},
- {id:"social-security",tag:"Cybersecurity learning",title:"Social media security",summary:"Learned practical ways to protect social media accounts and online privacy.",problem:"Social accounts can be exposed through weak passwords and suspicious links.",approach:["Use strong passwords and two-factor authentication","Identify suspicious links and protect online privacy"],result:[],stack:["Cybersecurity","Online privacy"],diagram:[{label:"Account",kind:"in"},{label:"Strong password",kind:"aws"},{label:"2FA",kind:"ai"},{label:"Safer account",kind:"out"}]}
+export const screenCode = { shipped: [{ key: "degree", value: "B.Tech · CSE" }, { key: "focus", value: "Web · AI/ML" }, { key: "cgpa", value: "7.7 / 10" }] };
+export const metrics: { value: string; label: string }[] = [];
+export type CaseStudy = {
+  id: string; tag: string; title: string; summary: string; problem: string;
+  approach: string[]; result: { value: string; label: string }[]; stack: string[];
+  diagram: { label: string; kind: "in" | "aws" | "ai" | "db" | "out" }[];
+};
+export const caseStudies: CaseStudy[] = [];
+export const experience = [{
+  role: "Bachelor of Technology (B.Tech), Computer Science and Engineering",
+  company: "JNTUH University College of Engineering, Manthani",
+  period: "September 2024 – May 2028",
+  place: "Manthani, Telangana",
+  points: ["CGPA: 7.7/10", "Coursework: Data Structures, Algorithms, Object-Oriented Programming, Database Management Systems, Introduction to Machine Learning, and Generative AI Concepts."],
+}];
+export const education = experience[0];
+export const activities = [
+  { title: "Artificial Intelligence (AI) Workshop", detail: "Participated in a workshop and gained exposure to artificial intelligence concepts and applications." },
+  { title: "Smart India Hackathon (SIH)", detail: "Participated as a team member, gaining experience in teamwork, problem-solving, and innovation." },
+  { title: "Robotics Workshop", detail: "Participated in a workshop and gained exposure to robotics concepts and practical applications." },
 ];
-export const experience=[
- {role:"Bachelor of Computer Applications (BCA)",company:"Aditya Degree College",period:"2024 – Present",place:"Vizianagaram",points:["Currently pursuing a Bachelor of Computer Applications."]},
- {role:"Board of Intermediate Education",company:"SR Junior College",period:"2022 – 2024",place:"Vizag",points:["Intermediate education."]},
- {role:"Board of Secondary Education",company:"KGBV",period:"2021 – 2022",place:"Vizianagaram",points:["Secondary education."]},
- {role:"MERN Stack (Academic Short-Term)",company:"Academic internship",period:"Completed",place:"",points:["Completed short-term academic internship focused on MERN stack development."]},
- {role:"Generative AI training",company:"Ongoing",period:"Current",place:"",points:["Currently pursuing training in Generative AI."]}
+export type Project = { title: string; tag: string; description: string; stack: string[]; repo: string; live: string; image: string };
+export const projects: Project[] = [
+  {
+    title: "College Grievance Management System",
+    tag: "Web project",
+    description: "Developed a web platform for students to submit college-related complaints and track grievance status. Included an admin dashboard to review, manage, and resolve submissions, with a focus on transparency, accessibility, and accountability.",
+    stack: [], repo: "", live: "", image: "",
+  },
+  {
+    title: "CampusConnect AI",
+    tag: "AI project · Team project",
+    description: "Developed an AI-powered platform to connect students with relevant college resources and information. Designed an interactive interface and integrated AI-based assistance for student queries; contributed as a team member to design and functionality.",
+    stack: [], repo: "", live: "", image: "",
+  },
+  {
+    title: "Event Registration Form",
+    tag: "GitHub project",
+    description: "Built a form with required name, email, phone, and ticket-type fields. The front-end demo displays an on-page confirmation and resets the form; it does not send data to a server.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    repo: "https://github.com/kavyapogaku999-beep/registration",
+    live: "", image: "",
+  },
 ];
-export type Project={title:string;tag:string;description:string;stack:string[];repo:string;live:string;image:string};
-export const projects:Project[]=[];
-export const bookCovers:Record<string,{title:string;sub:string;color:string}>={resume:{title:"Allu Himabindu",sub:"BCA Student",color:"#1c2a5c"},about:{title:"About me",sub:"My background",color:"#22396e"},work:{title:"Academic work",sub:"Projects and learning",color:"#8a6420"},projects:{title:"Interests",sub:"Areas I explore",color:"#7a2a22"},journey:{title:"My journey",sub:"Education and training",color:"#1f4a5e"},skills:{title:"Skills",sub:"Courses and strengths",color:"#6b2433"},contact:{title:"Contact",sub:"Get in touch",color:"#8f5a1e"}};
-export const journey=[
- {year:"2021–2022",title:"Secondary education",place:"KGBV, Vizianagaram",text:"Board of Secondary Education.",tag:"Education"},
- {year:"2022–2024",title:"Intermediate education",place:"SR Junior College, Vizag",text:"Board of Intermediate Education.",tag:"Education"},
- {year:"2024–Present",title:"Bachelor of Computer Applications",place:"Aditya Degree College, Vizianagaram",text:"Currently pursuing BCA.",tag:"Education"},
- {year:"Completed",title:"MERN stack internship",place:"Academic short-term",text:"Short-term academic internship focused on MERN stack development.",tag:"Training"},
- {year:"Ongoing",title:"Generative AI training",place:"Training",text:"Currently pursuing Generative AI training.",tag:"Learning"}
+export const bookCovers: Record<string, { title: string; sub: string; color: string }> = {
+  resume: { title: "Kavya Pogaku", sub: "B.Tech CSE Student", color: "#1c2a5c" },
+  about: { title: "About me", sub: "Profile & education", color: "#22396e" },
+  work: { title: "Selected work", sub: "Student projects", color: "#8a6420" },
+  projects: { title: "Projects", sub: "Web & AI", color: "#7a2a22" },
+  journey: { title: "Education", sub: "B.Tech CSE", color: "#1f4a5e" },
+  skills: { title: "Skills", sub: "Technical toolbox", color: "#6b2433" },
+  contact: { title: "Contact", sub: "Get in touch", color: "#8f5a1e" },
+};
+export const journey = [
+  { year: "Sep 2024 – May 2028", title: "B.Tech Computer Science & Engineering", place: "JNTUH University College of Engineering, Manthani", text: "CGPA: 7.7/10. Relevant coursework includes data structures, algorithms, OOP, database systems, machine learning, and generative AI concepts.", tag: "Education" },
+  { year: "Projects", title: "Student-focused solutions", place: "College Grievance Management System · CampusConnect AI", text: "Worked on a grievance platform with student tracking and an admin dashboard, and an AI-powered platform connecting students with college resources.", tag: "Project work" },
+  { year: "Workshops", title: "Learning through participation", place: "AI Workshop · Smart India Hackathon · Robotics Workshop", text: "Explored AI and robotics concepts and participated as a team member in the Smart India Hackathon.", tag: "Activities" },
+  { year: "GitHub", title: "Event Registration Form", place: "Public repository", text: "Built a front-end registration form with required attendee and ticket-type fields, local confirmation, and form reset.", tag: "Web project" },
 ];
-export const moreRepos: {name:string;note:string}[]=[];
-export const skills=[
- {group:"Certifications & courses",items:["Cisco Networking Academy: HTML, Python","Coursera: Cybersecurity, Machine Learning","MePro Pearson: English Communication"]},
- {group:"Core strengths",items:["Quick learner","Independent and team collaboration","Time management","Open to feedback and continuous improvement"]},
- {group:"Current learning",items:["Generative AI","MERN stack development"]}
+export const moreRepos: { name: string; note: string }[] = [];
+export const skills = [
+  { group: "Programming & Core CS", items: ["Python", "C", "Java", "Data Structures", "OOP"] },
+  { group: "AI / Data / Other", items: ["OpenAI", "Gemini", "Prompt Engineering", "TensorFlow"] },
+  { group: "Web / App Development", items: ["HTML", "CSS", "JavaScript", "Flutter"] },
+  { group: "Databases & Tools", items: ["MySQL", "PostgreSQL", "Git/GitHub"] },
 ];
-
-

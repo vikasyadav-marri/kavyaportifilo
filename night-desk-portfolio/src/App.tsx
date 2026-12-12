@@ -2,12 +2,12 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { caseStudies, copy, metrics, moreRepos, profile, projects, skills, type CaseStudy } from "./data";
-import { city, githubHandle, linkedinHandle, resumeFile } from "./derived";
+import { activities, copy, education, profile, projects, skills } from "./data";
+import { githubHandle, linkedinHandle, resumeFile } from "./derived";
 import { sig } from "./signature";
-import Roadmap from "./components/Roadmap";
 import ContactDesk from "./components/ContactDesk";
 import PullCord from "./components/PullCord";
+import Roadmap from "./components/Roadmap";
 import ResumeBook from "./components/ResumeBook";
 import DeskScene, { LoadingVeil } from "./scene/DeskScene";
 
@@ -34,123 +34,13 @@ function useMedia(q: string) {
   return m;
 }
 
-/** Heading whose words light up one by one as you scroll. */
-function ScrollHeading({ text, as: Tag = "h2" }: { text: string; as?: "h2" | "h3" }) {
-  return (
-    <Tag className="split" aria-label={text}>
-      {text.split(" ").map((w, i) => (
-        <span className="split__w" aria-hidden="true" key={i}>
-          {w}&nbsp;
-        </span>
-      ))}
-    </Tag>
-  );
-}
-
-function Pipeline({ steps }: { steps: CaseStudy["diagram"] }) {
-  return (
-    <div className="pipe" aria-label={"Flow: " + steps.map((s) => s.label).join(" to ")}>
-      {steps.map((s, i) => (
-        <div className="pipe__step" key={s.label}>
-          <span className={`pipe__node pipe__node--${s.kind}`}>{s.label}</span>
-          {i < steps.length - 1 && (
-            <span className="pipe__link" aria-hidden="true">
-              <i style={{ animationDelay: `${i * 0.35}s` }} />
-            </span>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function CaseCard({ c, index }: { c: CaseStudy; index: number }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <article className="case" style={{ ["--i" as string]: index }}>
-      <div className="case__meta">
-        <span className="eyebrow">{String(index + 1).padStart(2, "0")} · {c.tag}</span>
-        <h3>{c.title}</h3>
-        <p className="case__summary">{c.summary}</p>
-      </div>
-      <Pipeline steps={c.diagram} />
-      <div className="case__results">
-        {c.result.map((r) => (
-          <div key={r.label}>
-            <strong className="roll">{r.value}</strong>
-            <span>{r.label}</span>
-          </div>
-        ))}
-      </div>
-      <div className="chips">
-        {c.stack.map((s) => (
-          <span className="chip" key={s}>{s}</span>
-        ))}
-      </div>
-      <button className="case__toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? "Hide the details" : "How I did it"} <span aria-hidden="true">{open ? "−" : "+"}</span>
-      </button>
-      {open && (
-        <div className="case__detail">
-          <h4>The problem</h4>
-          <p>{c.problem}</p>
-          <h4>What I did</h4>
-          <ul>
-            {c.approach.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </article>
-  );
-}
-
-function NovaMock() {
-  return (
-    <div className="nova" aria-hidden="true">
-      <div className="nova__top">
-        <span className="dot" /> # team-chat <em>4 online</em>
-      </div>
-      <div className="nova__msgs">
-        <p className="msg msg--user"><b>Sam</b> can someone recap the launch thread?</p>
-        <p className="msg msg--user"><b>Jo</b> /summarize</p>
-        <p className="msg msg--ai">
-          <b>AI</b> Launch moved to Friday. Testing is done; the export bug is still open (owner: Jo).
-        </p>
-        <p className="msg msg--user"><b>Sam</b> @ai translate that 🔊</p>
-        <p className="msg msg--ai typing"><b>AI</b> <span /><span /><span /></p>
-      </div>
-    </div>
-  );
-}
-
-/** Slot-machine roll for a value like "10h → 30m" or "−70%": digits spin, then settle. */
-function rollIn(el: HTMLElement) {
-  const final = el.dataset.final ?? el.textContent ?? "";
-  el.dataset.final = final;
-  const obj = { p: 0 };
-  return gsap.to(obj, {
-    p: 1,
-    duration: 1.2,
-    ease: "power2.out",
-    onUpdate: () => {
-      el.textContent = final
-        .split("")
-        .map((ch, i) => (/\d/.test(ch) && obj.p < 0.35 + (i / final.length) * 0.65 ? String(Math.floor(Math.random() * 10)) : ch))
-        .join("");
-    },
-    onComplete: () => {
-      el.textContent = final;
-    },
-  });
-}
-
 const NAV = [
   { id: "home", label: "Home" },
-  { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
-  { id: "experience", label: "Journey" },
+  { id: "education", label: "Education" },
+  { id: "journey", label: "Journey" },
+  { id: "skills", label: "Skills" },
+  { id: "profiles", label: "Profiles" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -288,69 +178,13 @@ export default function App() {
         gsap.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top 92%", end: "top 62%", scrub: 0.6 } });
       });
 
-      // metrics rise in a wave, then their digits roll
-      gsap.fromTo(".metric", { y: 60, opacity: 0 }, {
-        y: 0, opacity: 1, stagger: 0.12, ease: "none",
-        scrollTrigger: { trigger: ".metrics", start: "top 95%", end: "top 55%", scrub: 0.6 },
-      });
-      gsap.utils.toArray<HTMLElement>(".metric strong, .roll").forEach((el) => {
-        ScrollTrigger.create({ trigger: el, start: "top 85%", once: true, onEnter: () => rollIn(el) });
-      });
-
-      // case studies: cards stack like papers; the pipeline lights up step by step
-      const cards = gsap.utils.toArray<HTMLElement>(".case");
-      cards.forEach((card, i) => {
-        const nodes = card.querySelectorAll<HTMLElement>(".pipe__node");
-        const links = card.querySelectorAll<HTMLElement>(".pipe__link");
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top 80%",
-          end: "top 25%",
-          scrub: true,
-          onUpdate: (self) => {
-            const lit = self.progress * nodes.length;
-            nodes.forEach((n, k) => n.classList.toggle("is-lit", k < lit));
-            links.forEach((l, k) => l.classList.toggle("is-lit", k + 1 < lit));
-          },
-        });
-        gsap.fromTo(card, { y: 120, rotateX: 12 }, {
-          y: 0, rotateX: 0, ease: "none",
-          scrollTrigger: { trigger: card, start: "top 100%", end: "top 45%", scrub: 0.8 },
-        });
-        const nextCard = cards[i + 1];
-        if (nextCard && !compact) {
-          gsap.to(card, {
-            scale: 0.92, filter: "brightness(0.45) blur(1px)", ease: "none",
-            scrollTrigger: { trigger: nextCard, start: "top 85%", end: "top 15%", scrub: true },
-          });
-        }
-      });
-
-      // projects: pinned horizontal gallery on desktop
-      const track = document.querySelector<HTMLElement>(".projects");
-      if (track && !compact) {
-        const distance = () => track.scrollWidth - window.innerWidth + 80;
-        gsap.to(track, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: { trigger: "#projects", start: "top top", end: () => "+=" + distance(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 },
-        });
-        gsap.utils.toArray<HTMLElement>(".project").forEach((p) => {
-          gsap.fromTo(p.querySelector(".project__visual"), { scale: 1.15 }, { scale: 1, ease: "none", scrollTrigger: { trigger: "#projects", start: "top top", end: () => "+=" + distance(), scrub: true } });
-        });
-      } else {
-        gsap.utils.toArray<HTMLElement>(".project").forEach((p) => {
-          gsap.fromTo(p, { y: 80, opacity: 0 }, { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: p, start: "top 95%", end: "top 60%", scrub: 0.6 } });
-        });
-      }
-
-      // skills: chips fly in from scattered positions
-      gsap.utils.toArray<HTMLElement>(".skills .chip").forEach((chip, i) => {
-        const a = (i * 137.5 * Math.PI) / 180;
-        gsap.fromTo(chip, { x: Math.cos(a) * 140, y: Math.sin(a) * 90, rotate: (i % 2 ? 1 : -1) * 25, opacity: 0 }, {
-          x: 0, y: 0, rotate: 0, opacity: 1, ease: "none",
-          scrollTrigger: { trigger: ".skills", start: "top 95%", end: "top 45%", scrub: 0.8 },
-        });
+      gsap.fromTo(".featured-project", { opacity: 0, y: 18 }, {
+        opacity: 1,
+        y: 0,
+        duration: 0.55,
+        stagger: 0.12,
+        ease: "power2.out",
+        scrollTrigger: { trigger: "#projects", start: "top 82%", once: true },
       });
 
       // contact desk: items drop onto the desk as you arrive
@@ -461,7 +295,7 @@ export default function App() {
             )}
             {resumeScreen && !compact && (
               <div className="game-bar resume-bar">
-                <span>{resumeFile} · scroll to read</span>
+              <span>Editable resume template · scroll to read</span>
                 <a className="btn btn--sm" href={profile.links.resume} download={resumeFile}>
                   Download PDF ↓
                 </a>
@@ -501,7 +335,7 @@ export default function App() {
             )}
             <div className="hero__copy">
               <p className="status">
-                <span className="pulse" /> {copy.status} · {profile.location} · {time} {profile.timezoneLabel}
+                <span className="pulse" /> {copy.status} ? {profile.location} ? {time} {profile.timezoneLabel}
               </p>
               <h1>
                 Hi, I'm {profile.first}.
@@ -509,14 +343,9 @@ export default function App() {
               </h1>
               <p className="hero__intro">{profile.intro}</p>
               <div className="hero__cta">
-                <button className="btn" onClick={() => go("work")}>See my work</button>
-                <button className="btn btn--ghost" onClick={openResumeScreen}>Open my résumé</button>
+                <a className="btn" href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub profile ?</a>
+                <a className="btn btn--ghost" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ?</a>
               </div>
-              <ul className="stackline" aria-label="Main stack">
-                {profile.stack.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
             </div>
             <p className="lamp-tip" aria-hidden="true">
               Click the lamp · click a book to read · drag the mug, plant or mouse · click the screen to play
@@ -526,90 +355,81 @@ export default function App() {
           </div>
         </section>
 
-        <section className="metrics" aria-label="Results at a glance">
-          {metrics.map((m) => (
-            <div className="metric" key={m.label}>
-              <strong>{m.value}</strong>
-              <span>{m.label}</span>
-            </div>
-          ))}
+        <section id="profiles" className="section profile-section">
+          <div className="section__head">
+            <span className="eyebrow">Connect</span>
+            <h2>Find me online.</h2>
+            <p className="fade-up">My public profiles are the best place to explore my work and professional background.</p>
+          </div>
+          <div className="profile-links">
+            <a className="profile-link" href={profile.links.github} target="_blank" rel="noopener noreferrer">
+              <span className="eyebrow">Code and projects</span>
+              <strong>GitHub <span aria-hidden="true">↗</span></strong>
+              <span>{githubHandle}</span>
+            </a>
+            <a className="profile-link" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+              <span className="eyebrow">Professional profile</span>
+              <strong>LinkedIn <span aria-hidden="true">↗</span></strong>
+              <span>{linkedinHandle}</span>
+            </a>
+          </div>
         </section>
 
-        <section id="work" className="section">
+        <section id="projects" className="section">
           <div className="section__head">
-            <span className="eyebrow">Selected work</span>
-            <ScrollHeading text={copy.work.heading} />
-            <p className="fade-up">{copy.work.intro}</p>
+            <span className="eyebrow">Projects</span>
+            <h2>Selected work.</h2>
+            <p>Student projects in web development and AI, plus a public front-end demo.</p>
           </div>
-          <div className="cases">
-            {caseStudies.map((c, i) => (
-              <CaseCard c={c} index={i} key={c.id} />
-            ))}
-          </div>
-        </section>
-
-        <section id="projects" className="section section--projects">
-          <div className="section__head">
-            <span className="eyebrow">Side projects</span>
-            <ScrollHeading text={copy.projects.heading} />
-          </div>
-          <div className="projects">
-            {projects.map((p, i) => (
-              <article className={`project ${i === 0 ? "project--feature" : ""}`} key={p.title}>
-                <div className="project__visual">{p.image ? <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" /> : <NovaMock />}</div>
-                <div className="project__body">
-                  <span className="eyebrow">{p.tag}</span>
-                  <h3>{p.title}</h3>
-                  <p>{p.description}</p>
-                  <div className="chips">
-                    {p.stack.map((s) => (
-                      <span className="chip" key={s}>{s}</span>
-                    ))}
-                  </div>
-                  <div className="project__links">
-                    {p.live && (
-                      <a className="btn btn--sm" href={p.live} target="_blank" rel="noopener">Live demo ↗</a>
-                    )}
-                    <a className="btn btn--ghost btn--sm" href={p.repo} target="_blank" rel="noopener">Source on GitHub ↗</a>
-                  </div>
+          <div className="featured-projects">
+            {projects.map((project) => (
+              <article className="featured-project" key={project.title}>
+                <div>
+                  <span className="eyebrow">{project.tag}</span>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
                 </div>
+                {project.stack.length > 0 && <div className="chips">{project.stack.map((item) => <span className="chip" key={item}>{item}</span>)}</div>}
+                {project.repo && <a className="btn btn--sm" href={project.repo} target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>}
               </article>
             ))}
-            <article className="project project--more">
-              <div className="project__body">
-                <span className="eyebrow">More on GitHub</span>
-                <h3>{copy.projects.moreTitle}</h3>
-                <ul className="repo-list">
-                  {moreRepos.map((r) => (
-                    <li key={r.name}>
-                      <b>{r.name}</b>
-                      <span>{r.note}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a className="btn btn--sm" href={profile.links.github} target="_blank" rel="noopener">See everything ↗</a>
-              </div>
-            </article>
           </div>
+        </section>
+
+        <section id="education" className="section details-section">
+          <div className="section__head">
+            <span className="eyebrow">Education</span>
+            <h2>{education.role}</h2>
+            <p>{education.company} · {education.period}</p>
+          </div>
+          <article className="detail-card">
+            <strong>CGPA: 7.7/10</strong>
+            <p>{education.points[1].replace("Coursework: ", "Relevant coursework: ")}</p>
+          </article>
         </section>
 
         <Roadmap compact={compact} reduced={reduced} />
 
-        <section className="section section--skills" aria-label="Skills">
+        <section id="skills" className="section details-section">
           <div className="section__head">
-            <span className="eyebrow">Toolbox</span>
-            <ScrollHeading text={copy.skillsHeading} />
+            <span className="eyebrow">Technical skills</span>
+            <h2>My toolbox.</h2>
           </div>
-          <div className="skills">
-            {skills.map((g) => (
-              <div className="skills__group" key={g.group}>
-                <h4>{g.group}</h4>
-                <div className="chips">
-                  {g.items.map((s) => (
-                    <span className="chip" key={s}>{s}</span>
-                  ))}
-                </div>
-              </div>
+          <div className="skill-groups">
+            {skills.map((group) => (
+              <article className="detail-card" key={group.group}>
+                <h3>{group.group}</h3>
+                <div className="chips">{group.items.map((item) => <span className="chip" key={item}>{item}</span>)}</div>
+              </article>
+            ))}
+          </div>
+          <div className="activities">
+            <h3>Workshops & activities</h3>
+            {activities.map((activity) => (
+              <article key={activity.title}>
+                <strong>{activity.title}</strong>
+                <p>{activity.detail}</p>
+              </article>
             ))}
           </div>
         </section>
@@ -624,7 +444,8 @@ export default function App() {
               {copy.contactIntro}
             </p>
             <ul className="contact__list fade-up">
-              <li><span>Email</span><a href={`mailto:${profile.links.email}`}>{profile.links.email}</a></li>
+              <li><span>Phone</span><a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a></li>
+              {profile.links.email && <li><span>Email</span><a href={`mailto:${profile.links.email}`}>{profile.links.email}</a></li>}
               <li><span>LinkedIn</span><a href={profile.links.linkedin} target="_blank" rel="noopener">{linkedinHandle}</a></li>
               <li><span>GitHub</span><a href={profile.links.github} target="_blank" rel="noopener">{githubHandle}</a></li>
             </ul>
@@ -646,7 +467,7 @@ export default function App() {
             {n.label}
           </button>
         ))}
-        <span className="dock__time" aria-label={`Local time in ${city} ${time}`}>
+        <span className="dock__time" aria-label={`Local time ${time}`}>
           <span className="pulse" /> {time}
         </span>
       </nav>
@@ -659,7 +480,7 @@ export default function App() {
             <button className="btn btn--ghost btn--sm" onClick={closeResumeScreen}>Close ✕</button>
           </div>
           <div className="resume-sheet__page">
-            <img src="/images/resume-page.png" alt={`Résumé of ${profile.name}`} />
+            <iframe src={profile.links.resume} title="Kavya Pogaku resume" />
           </div>
           <a className="btn resume-sheet__dl" href={profile.links.resume} download={resumeFile}>
             Download PDF ↓

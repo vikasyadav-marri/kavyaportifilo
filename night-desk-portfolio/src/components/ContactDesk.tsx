@@ -99,6 +99,7 @@ export default function ContactDesk({ onOpenResume }: { onOpenResume: () => void
   };
   const open = (url: string) => window.open(url, "_blank", "noopener");
   const copyEmail = async () => {
+    if (!profile.links.email) return;
     try {
       await navigator.clipboard.writeText(profile.links.email);
       setCopied(true);
@@ -128,15 +129,15 @@ export default function ContactDesk({ onOpenResume }: { onOpenResume: () => void
 
       <Draggable item={get("photo")} onMove={move} onFront={front} label={`Photo of ${profile.first}`} className="polaroid">
         <div className="polaroid__img">
-          <img src="/images/profile.png" alt={profile.name} draggable={false} />
+          <img src="/images/profile-placeholder.svg" alt={profile.name} draggable={false} />
         </div>
         <span>{copy.photoCaption}</span>
       </Draggable>
 
-      <Draggable item={get("card")} onMove={move} onFront={front} label="Copy email address" className="biz" onActivate={copyEmail}>
+      <Draggable item={get("card")} onMove={move} onFront={front} label={profile.links.email ? "Copy email address" : "Portfolio profile"} className="biz" onActivate={copyEmail}>
         <img src={sig.white} alt="" className="biz__sig" draggable={false} />
         <span className="biz__role">{profile.role}</span>
-        <span className="biz__mail">{copied ? "Email copied âœ“" : profile.links.email}</span>
+        <span className="biz__mail">{copied ? "Email copied âœ“" : profile.links.email || "GitHub Â· LinkedIn"}</span>
       </Draggable>
 
       <Draggable item={get("linkedin")} onMove={move} onFront={front} label="Open LinkedIn profile" className="stamp" onActivate={() => open(profile.links.linkedin)}>

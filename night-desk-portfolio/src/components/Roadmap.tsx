@@ -79,7 +79,7 @@ export default function Roadmap({ compact, reduced }: { compact: boolean; reduce
 
   const m = journey[active];
   return (
-    <section id="experience" className="roadmap" ref={section} aria-label="Career roadmap">
+    <section id="journey" className="roadmap" ref={section} aria-label="Education and project journey">
       <div className="roadmap__inner">
         <header className="roadmap__head">
           <span className="eyebrow">The roadmap</span>

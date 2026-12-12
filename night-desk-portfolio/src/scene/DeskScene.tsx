@@ -15,17 +15,17 @@ const MODEL = "/models/night-desk.glb";
 
 /* ---------- monitor: a code editor that types itself ---------- */
 const CODE: { t: string; c: string }[][] = [
-  [{ t: "const ", c: "#c792ea" }, { t: "engineer", c: "#82aaff" }, { t: " = {", c: "#cfd8e3" }],
+  [{ t: "const ", c: "#c792ea" }, { t: "profile", c: "#82aaff" }, { t: " = {", c: "#cfd8e3" }],
   [{ t: "  name: ", c: "#cfd8e3" }, { t: `"${profile.name}"`, c: "#c3e88d" }, { t: ",", c: "#cfd8e3" }],
   [{ t: "  role: ", c: "#cfd8e3" }, { t: `"${profile.role}"`, c: "#c3e88d" }, { t: ",", c: "#cfd8e3" }],
   [{ t: "  stack: ", c: "#cfd8e3" }, { t: JSON.stringify(profile.stack.slice(0, 4)), c: "#c3e88d" }, { t: ",", c: "#cfd8e3" }],
   [{ t: "  shipped: {", c: "#cfd8e3" }],
   ...screenCode.shipped.map((s) => [{ t: `    ${s.key}: `, c: "#cfd8e3" }, { t: `"${s.value}"`, c: "#f2a65a" }, { t: ",", c: "#cfd8e3" }]),
   [{ t: "  },", c: "#cfd8e3" }],
-  [{ t: "  status: ", c: "#cfd8e3" }, { t: '"open to work"', c: "#7fe0c3" }, { t: ",", c: "#cfd8e3" }],
+  [{ t: "  status: ", c: "#cfd8e3" }, { t: '"portfolio underway"', c: "#7fe0c3" }, { t: ",", c: "#cfd8e3" }],
   [{ t: "};", c: "#cfd8e3" }],
   [],
-  [{ t: "ship", c: "#82aaff" }, { t: "(engineer);", c: "#cfd8e3" }],
+  [{ t: "render", c: "#82aaff" }, { t: "(profile);", c: "#cfd8e3" }],
 ];
 const TOTAL_CHARS = CODE.reduce((n, line) => n + line.reduce((m, s) => m + s.t.length, 0) + 1, 0);
 
@@ -34,7 +34,7 @@ const SCREEN_H = 1152;
 const SCREEN_K = SCREEN_W / 1280;
 
 /* ---------- the résumé, shown on the monitor as a PDF viewer ---------- */
-const resumeImg = typeof Image !== "undefined" ? Object.assign(new Image(), { src: "/images/resume-page.png" }) : null;
+const resumeImg = typeof Image !== "undefined" ? Object.assign(new Image(), { src: "/images/resume-page.svg" }) : null;
 const PAGE_W = 1240;
 const PAGE_TOP = 118;
 function resumeMaxScroll() {
@@ -113,7 +113,7 @@ function makeScreen() {
     ctx.fillRect(130, 10, 210, 46);
     ctx.font = "500 22px 'JetBrains Mono', monospace";
     ctx.fillStyle = "#cfd8e3";
-    ctx.fillText("engineer.ts", 160, 41);
+    ctx.fillText("profile.ts", 160, 41);
     // gutter
     ctx.fillStyle = "#0e1428";
     ctx.fillRect(0, 56, 70, 664);
@@ -363,10 +363,10 @@ function useLampLevel(on: boolean) {
 /* books you can pull out and read, and objects you can slide around the desk */
 export const BOOKS: Record<string, { section: string; label: string; face: "flat" | "shelf" }> = {
   ShelfBook1: { section: "about", label: "About me", face: "shelf" },
-  ShelfBook2: { section: "work", label: "Selected work", face: "shelf" },
-  ShelfBook3: { section: "projects", label: "Projects", face: "shelf" },
-  BookA: { section: "journey", label: "My journey", face: "flat" },
-  BookB: { section: "skills", label: "Skills", face: "flat" },
+  ShelfBook2: { section: "work", label: "GitHub profile", face: "shelf" },
+  ShelfBook3: { section: "projects", label: "Online profiles", face: "shelf" },
+  BookA: { section: "journey", label: "Online profiles", face: "flat" },
+  BookB: { section: "skills", label: "Profile links", face: "flat" },
   BookC: { section: "contact", label: "Contact", face: "flat" },
 };
 const GROUPS: Record<string, string[]> = {

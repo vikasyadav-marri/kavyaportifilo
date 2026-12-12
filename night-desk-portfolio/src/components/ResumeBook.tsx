@@ -1,5 +1,5 @@
 ﻿import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { about, bookCovers, caseStudies, copy, experience, journey, metrics, moreRepos, profile, projects, site, skills } from "../data";
+import { about, activities, bookCovers, caseStudies, copy, experience, journey, metrics, moreRepos, profile, projects, site, skills } from "../data";
 import { githubHandle, linkedinHandle } from "../derived";
 import { sig } from "../signature";
 
@@ -40,11 +40,11 @@ function useFaces(): Face[] {
           <Page n={1} title="About me">
             <div className="pg__about">
               <div className="pg__photo">
-                <img src="/images/profile.png" alt={profile.name} />
+                <img src="/images/profile-placeholder.svg" alt={profile.name} />
               </div>
               <div>
                 <h4>Hi, I'm {profile.first}.</h4>
-                <p className="pg__muted">{profile.location} Â· {copy.status}</p>
+                <p className="pg__muted">{copy.status}</p>
               </div>
             </div>
             {about.paragraphs.map((p) => (
@@ -54,9 +54,24 @@ function useFaces(): Face[] {
         ),
       },
       {
+        key: "project",
+        node: (
+          <Page n={2} title="Selected work">
+            {projects.map((project) => (
+              <div key={project.title}>
+                <h4>{project.title}</h4>
+                <p>{project.description}</p>
+                <p className="pg__muted">{project.stack.join(" Â· ")}</p>
+                <a className="btn btn--sm" href={project.repo} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>View source on GitHub â†—</a>
+              </div>
+            ))}
+          </Page>
+        ),
+      },
+      {
         key: "exp",
         node: (
-          <Page n={2} title="Experience">
+          <Page n={2} title="Education">
             {experience.slice(0, 1).map((e) => (
               <div key={e.company}>
                 <h4>{e.role}</h4>
@@ -112,16 +127,12 @@ function useFaces(): Face[] {
         key: "edu",
         node: (
           <Page n={5} title="Education & awards">
-            {experience.slice(1).map((e) => (
-              <div className="pg__edu" key={e.company}>
-                <h4>{e.role}</h4>
-                <p className="pg__muted">
-                  {e.company} Â· {e.period}
-                </p>
-                <p>{e.points[0]}</p>
+            {activities.map((activity) => (
+              <div className="pg__edu" key={activity.title}>
+                <h4>{activity.title}</h4>
+                <p>{activity.detail}</p>
               </div>
             ))}
-            {about.award && <div className="pg__award">ðŸ† {about.award}</div>}
           </Page>
         ),
       },
@@ -131,13 +142,14 @@ function useFaces(): Face[] {
           <Page n={6} title="Contact">
             <h4>Let's build something.</h4>
             <ul className="pg__contact">
-              <li><span>Email</span>{profile.links.email}</li>
+              <li><span>Phone</span>{profile.phone}</li>
+              {profile.links.email && <li><span>Email</span>{profile.links.email}</li>}
               <li><span>LinkedIn</span>{linkedinHandle}</li>
               {profile.links.github && <li><span>GitHub</span>{githubHandle}</li>}
-              <li><span>Based in</span>{profile.location}</li>
+              {profile.location && <li><span>Based in</span>{profile.location}</li>}
             </ul>
             <a className="btn btn--sm pg__dl" href={profile.links.resume} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>
-              Download the PDF â†“
+              Download Kavya?s resume â†“
             </a>
           </Page>
         ),
@@ -193,8 +205,8 @@ function useSectionFaces(base: Face[]): Record<string, Face[]> {
         {
           key: "values",
           node: (
-            <Page n={2} title="How I work">
-              <h4>Things I care about</h4>
+            <Page n={2} title="Online profiles">
+              <h4>Explore my profiles</h4>
               <ul>
                 {about.values.map((v) => (
                   <li key={v}>{v}</li>
@@ -207,25 +219,14 @@ function useSectionFaces(base: Face[]): Record<string, Face[]> {
       ],
       work: [
         cover("work"),
-        ...caseStudies.map((c, i) => ({
-          key: "case-" + c.id,
+        ...projects.map((project, i) => ({
+          key: "work-" + project.title,
           node: (
-            <Page n={i + 1} title={c.tag}>
-              <h4>{c.title}</h4>
-              <p>{c.problem}</p>
-              <ul>
-                {c.approach.map((a) => (
-                  <li key={a}>{a}</li>
-                ))}
-              </ul>
-              <div className="pg__metrics">
-                {c.result.map((r) => (
-                  <div key={r.label}>
-                    <strong>{r.value}</strong>
-                    <span>{r.label}</span>
-                  </div>
-                ))}
-              </div>
+            <Page n={i + 1} title={project.tag}>
+              <h4>{project.title}</h4>
+              <p>{project.description}</p>
+              <p className="pg__muted">{project.stack.join(" Â· ")}</p>
+              <a className="btn btn--sm" href={project.repo} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>View source on GitHub â†—</a>
             </Page>
           ),
         })),
@@ -265,28 +266,24 @@ function useSectionFaces(base: Face[]): Record<string, Face[]> {
       ],
       journey: [
         cover("journey"),
-        ...[journey.slice(0, 4), journey.slice(4)].map((part, i) => ({
-          key: "journey-" + i,
+        {
+          key: "journey-0",
           node: (
-            <Page n={i + 1} title={`${part[0]?.year} â€“ ${part[part.length - 1]?.year}`}>
+            <Page n={1} title="Journey">
               <ul className="pg__journey">
-                {part.map((j) => (
+                {journey.map((j) => (
                   <li key={j.year + j.title}>
                     <span>{j.year}</span>
-                    <div>
-                      <b>{j.title}</b>
-                      <em>{j.place}</em>
-                      <p>{j.text}</p>
-                    </div>
+                    <div><b>{j.title}</b><em>{j.place}</em><p>{j.text}</p></div>
                   </li>
                 ))}
               </ul>
             </Page>
           ),
-        })),
+        },
         backOf("journey"),
       ],
-      skills: [cover("skills"), pick("skills"), pick("impact"), backOf("skills")],
+      skills: [cover("skills"), pick("skills"), pick("contact"), backOf("skills")],
       contact: [cover("contact"), pick("contact"), backOf("contact")],
     };
     return books;
@@ -296,7 +293,9 @@ function useSectionFaces(base: Face[]): Record<string, Face[]> {
 export default function ResumeBook({ open, onClose, bookId = "resume" }: { open: boolean; onClose: () => void; bookId?: string }) {
   const resumeFaces = useFaces();
   const sections = useSectionFaces(resumeFaces);
-  const faces = bookId === "resume" ? resumeFaces : sections[bookId] ?? resumeFaces;
+  const faces = bookId === "resume"
+    ? ["cover", "about", "exp", "project", "skills", "edu", "contact", "back"].map((key) => resumeFaces.find((face) => face.key === key)!)
+    : sections[bookId] ?? resumeFaces;
   const [single, setSingle] = useState(() => window.matchMedia("(max-width: 760px)").matches);
   const [current, setCurrent] = useState(0); // number of sheets flipped
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -448,7 +447,7 @@ export default function ResumeBook({ open, onClose, bookId = "resume" }: { open:
             {closed ? "Cover" : single ? `Page ${current} of ${total - 1}` : finished ? "Back cover" : `Pages ${current * 2 - 1}â€“${current * 2}`}
           </span>
           <button className="btn btn--ghost btn--sm" onClick={next} disabled={current >= total - (single ? 1 : 0)} aria-label="Next page">â†’</button>
-          <a className="btn btn--sm" href={profile.links.resume} target="_blank" rel="noopener">PDF â†“</a>
+          <a className="btn btn--sm" href={profile.links.resume} target="_blank" rel="noopener">Editable template PDF â†“</a>
           <button ref={closeBtn} className="btn btn--ghost btn--sm" onClick={close} aria-label="Close the book">Close âœ•</button>
         </div>
       </div>
